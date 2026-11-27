@@ -1,0 +1,227 @@
+{
+  "sets": {
+    "票务提供方": [
+      {
+        "id": "T1",
+        "facts": {
+          "campaign": "derby-day",
+          "alias": "fan:Y7M",
+          "enteredAt": "2027-03-18T10:05:00Z",
+          "ticketState": "used"
+        }
+      },
+      {
+        "id": "T2",
+        "facts": {
+          "campaign": "derby-day",
+          "alias": "fan:J5W",
+          "enteredAt": "2027-03-18T10:10:00Z",
+          "ticketState": "used"
+        }
+      },
+      {
+        "id": "T3",
+        "facts": {
+          "campaign": "derby-day",
+          "alias": "fan:W1N",
+          "enteredAt": null,
+          "ticketState": "valid"
+        }
+      },
+      {
+        "id": "T1-C",
+        "facts": {
+          "correctionOf": "T1",
+          "cause": "entry-read-error",
+          "enteredAt": null,
+          "at": "2027-03-18T12:42:00Z"
+        }
+      },
+      {
+        "id": "T2-C",
+        "facts": {
+          "correctionOf": "T2",
+          "cause": "refund-after-entry",
+          "at": "2027-03-18T12:42:00Z"
+        }
+      }
+    ],
+    "权益与资金约定": [
+      {
+        "id": "D-C",
+        "facts": {
+          "kind": "food",
+          "perTicketCents": 2100,
+          "capCents": 10500,
+          "reusableAfterReturn": true,
+          "stackableWith": [
+            "D-P"
+          ],
+          "from": "11:30",
+          "until": "22:00"
+        }
+      },
+      {
+        "id": "D-P",
+        "facts": {
+          "kind": "local-gift",
+          "perTicketCents": 750,
+          "capCents": 3750,
+          "reusableAfterReturn": false,
+          "stackableWith": [
+            "D-C"
+          ],
+          "from": "11:30",
+          "until": "19:00"
+        }
+      },
+      {
+        "id": "D-Z",
+        "facts": {
+          "kind": "food",
+          "perTicketCents": 2700,
+          "capCents": 21500,
+          "reusableAfterReturn": false,
+          "stackableWith": [],
+          "from": "12:00",
+          "until": "16:00"
+        }
+      }
+    ],
+    "设备配额": [
+      {
+        "id": "L-30",
+        "facts": {
+          "device": "cash-4",
+          "merchant": "shop-2",
+          "campaign": "derby-day",
+          "budgets": {
+            "D-C": 6300,
+            "D-P": 2250
+          },
+          "from": "11:30",
+          "until": "16:00",
+          "ticketGrants": [
+            {
+              "ticket": "T1",
+              "sale": "S77",
+              "limits": {
+                "D-C": 2100,
+                "D-P": 750
+              },
+              "key": "g-77"
+            }
+          ]
+        }
+      },
+      {
+        "id": "L-38",
+        "facts": {
+          "device": "cash-8",
+          "merchant": "shop-3",
+          "campaign": "derby-day",
+          "budgets": {
+            "D-C": 2100
+          },
+          "from": "11:30",
+          "until": "16:00",
+          "ticketGrants": [
+            {
+              "ticket": "T2",
+              "sale": "S79",
+              "limits": {
+                "D-C": 2100
+              },
+              "key": "g-79"
+            }
+          ]
+        }
+      }
+    ],
+    "收银回执": [
+      {
+        "id": "R-8",
+        "facts": {
+          "sale": "S77",
+          "ticket": "T1",
+          "device": "cash-4",
+          "grant": "L-30",
+          "kinds": [
+            "D-C",
+            "D-P"
+          ],
+          "itemTags": [
+            "food",
+            "local-gift"
+          ],
+          "occurredAt": "12:15",
+          "receivedOn": "2027-03-19",
+          "kind": "captured",
+          "grossCents": 6400,
+          "items": [
+            {
+              "id": "food-1",
+              "kind": "food",
+              "cents": 4200
+            },
+            {
+              "id": "gift-1",
+              "kind": "local-gift",
+              "cents": 2200
+            }
+          ],
+          "transactionKey": "g-77"
+        }
+      },
+      {
+        "id": "R-31",
+        "facts": {
+          "sale": "S77",
+          "ticket": "T1",
+          "device": "cash-4",
+          "grant": "L-30",
+          "occurredAt": "13:11",
+          "receivedOn": "2027-03-20",
+          "kind": "partial-return",
+          "itemTags": [
+            "food"
+          ],
+          "grossCents": 2100,
+          "returns": [
+            {
+              "id": "food-1",
+              "cents": 2100
+            }
+          ]
+        }
+      },
+      {
+        "id": "R-15",
+        "facts": {
+          "sale": "S79",
+          "ticket": "T2",
+          "device": "cash-8",
+          "grant": "L-38",
+          "kinds": [
+            "D-C"
+          ],
+          "itemTags": [
+            "food"
+          ],
+          "occurredAt": "12:30",
+          "receivedOn": "2027-03-19",
+          "kind": "captured",
+          "grossCents": 3800,
+          "items": [
+            {
+              "id": "meal-2",
+              "kind": "food",
+              "cents": 3800
+            }
+          ],
+          "transactionKey": "g-79"
+        }
+      }
+    ]
+  }
+}
