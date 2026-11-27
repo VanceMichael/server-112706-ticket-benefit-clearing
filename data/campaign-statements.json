@@ -6,7 +6,7 @@
         "facts": {
           "campaign": "derby-day",
           "alias": "fan:Y7M",
-          "enteredAt": "2027-03-18T10:05:00Z",
+          "enteredAt": "2027-03-18T02:05:00Z",
           "ticketState": "used"
         }
       },
@@ -15,7 +15,7 @@
         "facts": {
           "campaign": "derby-day",
           "alias": "fan:J5W",
-          "enteredAt": "2027-03-18T10:10:00Z",
+          "enteredAt": "2027-03-18T02:10:00Z",
           "ticketState": "used"
         }
       },
@@ -34,7 +34,7 @@
           "correctionOf": "T1",
           "cause": "entry-read-error",
           "enteredAt": null,
-          "at": "2027-03-18T12:42:00Z"
+          "at": "2027-03-18T04:42:00Z"
         }
       },
       {
@@ -42,7 +42,7 @@
         "facts": {
           "correctionOf": "T2",
           "cause": "refund-after-entry",
-          "at": "2027-03-18T12:42:00Z"
+          "at": "2027-03-18T04:42:00Z"
         }
       }
     ],
